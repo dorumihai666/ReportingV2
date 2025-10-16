@@ -1,117 +1,176 @@
-# Reporting App
+# ReportingV2 - Modern Analytics Dashboard
 
-A modern reporting application built with React, TypeScript, and Tailwind CSS, designed to create and manage reports with a beautiful, intuitive interface.
+A modern, responsive reporting application built with React, TypeScript, and Tailwind CSS. This application provides a comprehensive analytics dashboard for creating, managing, and viewing reports with a clean, intuitive interface.
 
-## Features
+## 🚀 Features
 
-### Report Creation Interface
-- **Customizable Metrics**: Add and remove activity and engagement metrics
-- **Interactive Charts**: Line charts with multiple data series and country comparisons
-- **Data Tables**: Comprehensive tables showing audience engagement metrics
-- **Real-time Customization**: Live preview of changes as you modify report settings
-- **Engagement Criteria**: Configure when companies are considered "engaged"
+### 🎨 Modern UI/UX
+- **Dark Sidebar Navigation** - Clean, high-contrast dark theme with smooth hover effects
+- **Responsive Design** - Works seamlessly on desktop, tablet, and mobile devices
+- **Modern Button Components** - Consistent, accessible button styling throughout the app
+- **Collapsible Sidebar** - Space-efficient navigation that can be collapsed/expanded
 
-### Content Management Interface
-- **Content Listing**: View all reports, dashboards, and charts in one place
-- **Advanced Filtering**: Filter by editors, space, type, project, and modification date
-- **Sorting Options**: Sort content by relevance, date, views, etc.
-- **Editor Management**: See who has access to each piece of content
-- **Type-based Organization**: Different icons and categorization for different content types
+### 📊 Report Management
+- **Create Reports** - Build custom analytics reports with multiple chart types
+- **View & Edit Reports** - Open, view, and edit existing reports with real-time updates
+- **Save & Rename** - Save reports with custom titles and descriptions
+- **Report Types** - Support for Time Series, Comparison, Breakdown, and Funnel reports
 
-### Modern UI/UX
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Clean Interface**: Inspired by modern analytics platforms like Dreamdata
-- **Intuitive Navigation**: Easy switching between report creation and content management
-- **Professional Styling**: Consistent design system with Tailwind CSS
+### 🎯 Dashboard Builder
+- **Component Import** - Import components from saved reports to build custom dashboards
+- **Drag & Drop Interface** - Intuitive dashboard building experience
+- **Real-time Preview** - See changes as you build your dashboard
 
-## Tech Stack
+### 🔧 Advanced Features
+- **Create Dropdown** - Quick access to create Reports, Dashboards, Sync, Signals, and Audiences
+- **Recent Reports** - Quick access to recently viewed reports
+- **Search Functionality** - Search across all reports and content
+- **Keyboard Shortcuts** - Ctrl+S to save reports, efficient workflow
+- **Auto-save** - Automatic saving of changes with unsaved changes detection
 
-- **React 18** - Modern React with hooks and functional components
-- **TypeScript** - Type-safe development
-- **Vite** - Fast build tool and development server
-- **Tailwind CSS** - Utility-first CSS framework
-- **Recharts** - Beautiful, composable charts for React
-- **Lucide React** - Beautiful & consistent icon toolkit
-- **React Router** - Client-side routing
+### 📈 Analytics & Visualization
+- **Interactive Charts** - Powered by Recharts for beautiful, interactive data visualization
+- **Multiple Chart Types** - Line charts, bar charts, pie charts, and more
+- **Data Tables** - Sortable, filterable data tables for detailed analysis
+- **Metric Cards** - Key performance indicators displayed in clean metric cards
 
-## Getting Started
+## 🛠️ Tech Stack
+
+- **Frontend**: React 18 with TypeScript
+- **Build Tool**: Vite for fast development and building
+- **Styling**: Tailwind CSS for utility-first styling
+- **Charts**: Recharts for data visualization
+- **Icons**: Lucide React for consistent iconography
+- **Routing**: React Router for seamless navigation
+- **State Management**: Custom hooks for local state management
+- **Storage**: Local Storage for data persistence
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (version 16 or higher)
+- Node.js 16+ 
 - npm or yarn
 
 ### Installation
 
-1. Install dependencies:
-```bash
-npm install
-```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/doru.mihai/ReportingV2.git
+   cd ReportingV2
+   ```
 
-2. Start the development server:
-```bash
-npm run dev
-```
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-3. Open your browser and navigate to `http://localhost:3000`
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
 
-### Building for Production
+4. **Open your browser**
+   Navigate to `http://localhost:3000` to view the application
 
-```bash
-npm run build
-```
+### Available Scripts
 
-The built files will be in the `dist` directory.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 src/
 ├── components/          # Reusable UI components
-│   ├── Layout.tsx      # Main layout with navigation
-│   ├── MetricCard.tsx  # Individual metric display cards
-│   ├── LineChart.tsx   # Line chart component
-│   ├── DataTable.tsx   # Data table component
-│   └── ContentItem.tsx # Content list item component
-├── pages/              # Main page components
-│   ├── ReportCreation.tsx    # Report creation interface
-│   └── ContentManagement.tsx # Content management interface
-├── App.tsx             # Main app component with routing
-├── main.tsx           # Application entry point
+│   ├── Button.tsx      # Modern button component
+│   ├── Layout.tsx      # Main layout with sidebar and navigation
+│   ├── MetricCard.tsx  # Metric display cards
+│   ├── LineChart.tsx   # Chart components
+│   └── ...
+├── pages/              # Page components
+│   ├── Home.tsx        # Home page
+│   ├── ReportCreation.tsx  # Report creation interface
+│   ├── ReportViewer.tsx    # Report viewing and editing
+│   ├── ContentManagement.tsx  # Reports list and management
+│   └── ...
+├── hooks/              # Custom React hooks
+│   └── useReports.ts   # Report management logic
+├── types/              # TypeScript type definitions
+├── utils/              # Utility functions
 └── index.css          # Global styles and Tailwind imports
 ```
 
-## Key Components
+## 🎨 Design System
 
-### Report Creation
-- **Customization Panel**: Left sidebar for configuring metrics and filters
-- **Data Visualization**: Right panel showing charts and tables
-- **Metric Cards**: Summary statistics at the top
-- **Interactive Charts**: Multi-series line charts with country data
-- **Data Tables**: Detailed engagement metrics by country
+The application follows a modern design system with:
 
-### Content Management
-- **Content List**: Main area showing all content items
-- **Filter Sidebar**: Right panel with filtering options
-- **Type Icons**: Visual indicators for different content types
-- **Editor Avatars**: Color-coded avatars showing content editors
+- **Color Palette**: Professional grays, blues, and accent colors
+- **Typography**: Clean, readable fonts with proper hierarchy
+- **Spacing**: Consistent spacing using Tailwind's spacing scale
+- **Components**: Reusable, accessible components with consistent styling
+- **Animations**: Smooth transitions and hover effects
 
-## Customization
+## 🔧 Configuration
 
-The app is built with modularity in mind. You can easily:
+### Environment Variables
+Create a `.env` file in the root directory for any environment-specific configurations:
 
-- Add new metric types in the report creation interface
-- Extend the filtering options in content management
-- Customize the color scheme by modifying Tailwind config
-- Add new chart types using Recharts
-- Integrate with real data sources
+```env
+VITE_APP_TITLE=ReportingV2
+VITE_API_URL=http://localhost:3001
+```
 
-## Browser Support
+### Tailwind Configuration
+The project uses Tailwind CSS with custom configuration in `tailwind.config.js`. You can customize colors, fonts, and other design tokens here.
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+## 📱 Responsive Design
 
-## License
+The application is fully responsive and optimized for:
+- **Desktop**: Full sidebar navigation with all features
+- **Tablet**: Collapsible sidebar with touch-friendly interface
+- **Mobile**: Mobile-optimized navigation and layouts
 
-This project is open source and available under the MIT License.
+## 🚀 Deployment
+
+### Build for Production
+```bash
+npm run build
+```
+
+The built files will be in the `dist/` directory, ready for deployment to any static hosting service.
+
+### Deploy to Vercel
+1. Connect your GitHub repository to Vercel
+2. Vercel will automatically detect the Vite configuration
+3. Deploy with zero configuration
+
+### Deploy to Netlify
+1. Build the project: `npm run build`
+2. Upload the `dist/` folder to Netlify
+3. Configure redirects for client-side routing
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/new-feature`
+3. Commit your changes: `git commit -am 'Add new feature'`
+4. Push to the branch: `git push origin feature/new-feature`
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [React](https://reactjs.org/) - UI library
+- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
+- [Recharts](https://recharts.org/) - Chart library
+- [Lucide React](https://lucide.dev/) - Icon library
+- [Vite](https://vitejs.dev/) - Build tool
+
+---
+
+Built with ❤️ using modern web technologies
