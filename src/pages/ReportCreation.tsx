@@ -1,0 +1,399 @@
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { ChevronDown, Share, Save, X, Plus, MessageCircle, Settings, BarChart3, PieChart, TrendingUp, Filter } from 'lucide-react'
+import MetricCard from '../components/MetricCard'
+import LineChart from '../components/LineChart'
+import DataTable from '../components/DataTable'
+import SaveReportModal from '../components/SaveReportModal'
+import { useReports } from '../hooks/useReports'
+import Button from '../components/Button'
+
+const ReportCreation: React.FC = () => {
+  const navigate = useNavigate()
+  const { saveReport } = useReports()
+  const [showSaveModal, setShowSaveModal] = useState(false)
+  const [selectedMetrics] = useState<string[]>([
+    'Avg. Event Count',
+    'Avg. Channels Count', 
+    'Avg. Sessions Count',
+    '%Audience Engaged'
+  ])
+  
+  // Collapsible sections state
+  // const [expandedSections, setExpandedSections] = useState({
+  //   paths: true,
+  //   measuredAs: true,
+  //   groupBy: false,
+  //   exclude: false,
+  //   onlyShow: false,
+  //   segmentBy: false
+  // })
+  
+  // Configure panel states
+  const [activeTab, setActiveTab] = useState<'prompt' | 'configure'>('configure')
+  const [reportType, setReportType] = useState<'timeSeries' | 'comparison' | 'breakdown' | 'funnel'>('comparison')
+  const [filtersExpanded, setFiltersExpanded] = useState(true)
+  const [metrics, setMetrics] = useState({
+    sessions: true,
+    conversions: true,
+    revenue: false,
+    roi: false
+  })
+  const [dimension, setDimension] = useState('Channel')
+  const [timeRange, setTimeRange] = useState('Last 30 days')
+  const [chartType, setChartType] = useState('Line')
+  
+  // const toggleSection = (section: keyof typeof expandedSections) => {
+  //   setExpandedSections(prev => ({
+  //     ...prev,
+  //     [section]: !prev[section]
+  //   }))
+  // }
+  
+  const toggleMetric = (metric: keyof typeof metrics) => {
+    setMetrics(prev => ({
+      ...prev,
+      [metric]: !prev[metric]
+    }))
+  }
+
+
+  // const removeMetric = (metric: string) => {
+  //   setSelectedMetrics(prev => prev.filter(m => m !== metric))
+  // }
+
+  // const addMetric = () => {
+  //   // This would open a modal or dropdown to select new metrics
+  //   console.log('Add metric clicked')
+  // }
+
+  const handleSaveReport = (title: string, description: string) => {
+    const reportData = {
+      title,
+      description,
+      metrics: selectedMetrics,
+      chartData: chartData,
+      tableData: tableData
+    }
+    
+    const savedReport = saveReport(reportData)
+    navigate(`/report/${savedReport.id}`)
+  }
+
+  const metricsData = [
+    { title: 'Total Companies in Audience', value: '420', info: true },
+    { title: '% Audience Engaged', value: '42%', info: true },
+    { title: '# Engaged Companies', value: '42', info: true },
+    { title: 'Avg. Event Count', value: '42', info: true },
+    { title: 'Avg. Sessions Count', value: '42', info: true },
+    { title: 'Avg. Channels Count', value: '42', info: true }
+  ]
+
+  const chartData = [
+    { month: 'Jan', us: 45, uk: 35, dk: 25, fr: 30, de: 40 },
+    { month: 'Feb', us: 50, uk: 40, dk: 30, fr: 35, de: 45 },
+    { month: 'Mar', us: 55, uk: 45, dk: 35, fr: 40, de: 50 },
+    { month: 'Apr', us: 60, uk: 50, dk: 40, fr: 45, de: 55 },
+    { month: 'May', us: 65, uk: 55, dk: 45, fr: 50, de: 60 },
+    { month: 'Jun', us: 70, uk: 60, dk: 50, fr: 55, de: 65 },
+    { month: 'Jul', us: 75, uk: 65, dk: 55, fr: 60, de: 70 },
+    { month: 'Aug', us: 70, uk: 60, dk: 50, fr: 55, de: 65 },
+    { month: 'Sep', us: 65, uk: 55, dk: 45, fr: 50, de: 60 },
+    { month: 'Oct', us: 60, uk: 50, dk: 40, fr: 45, de: 55 },
+    { month: 'Nov', us: 55, uk: 45, dk: 35, fr: 40, de: 50 },
+    { month: 'Dec', us: 50, uk: 40, dk: 30, fr: 35, de: 45 }
+  ]
+
+  const tableData = [
+    { country: 'United States', eventCount: 12.3, sessionCount: 3.4, activeContacts: 4.2, channels: 2.5, campaigns: 3.5, impressions: 2412, engagedCompanies: 250, audienceEngaged: 50 },
+    { country: 'United Kingdom', eventCount: 12.3, sessionCount: 3.4, activeContacts: 4.2, channels: 2.5, campaigns: 3.5, impressions: 2412, engagedCompanies: 250, audienceEngaged: 50 },
+    { country: 'Denmark', eventCount: 12.3, sessionCount: 3.4, activeContacts: 4.2, channels: 2.5, campaigns: 3.5, impressions: 2412, engagedCompanies: 250, audienceEngaged: 50 },
+    { country: 'France', eventCount: 12.3, sessionCount: 3.4, activeContacts: 4.2, channels: 2.5, campaigns: 3.5, impressions: 2412, engagedCompanies: 250, audienceEngaged: 50 },
+    { country: 'Germany', eventCount: 12.3, sessionCount: 3.4, activeContacts: 4.2, channels: 2.5, campaigns: 3.5, impressions: 2412, engagedCompanies: 250, audienceEngaged: 50 },
+    { country: 'xyz', eventCount: 12.3, sessionCount: 3.4, activeContacts: 4.2, channels: 2.5, campaigns: 3.5, impressions: 2412, engagedCompanies: 250, audienceEngaged: 50 }
+  ]
+
+  return (
+        <div className="flex h-full">
+          {/* Left Panel - Configure Panel */}
+          <div className="w-96 bg-white border-r border-gray-200 overflow-y-auto">
+        {/* Tabs */}
+        <div className="flex border-b border-gray-200">
+          <button
+            onClick={() => setActiveTab('prompt')}
+            className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 text-sm font-medium transition-colors ${
+              activeTab === 'prompt'
+                ? 'bg-white text-gray-900 border-b-2 border-gray-900'
+                : 'bg-gray-50 text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Prompt</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('configure')}
+            className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 text-sm font-medium transition-colors ${
+              activeTab === 'configure'
+                ? 'bg-white text-gray-900 border-b-2 border-gray-900'
+                : 'bg-gray-50 text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            <Settings className="w-4 h-4" />
+            <span>Configure</span>
+          </button>
+        </div>
+
+        {/* Configure Panel Content */}
+        {activeTab === 'configure' && (
+          <div className="p-6 space-y-6">
+            {/* Report Type */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">Report Type</h3>
+              <div className="grid grid-cols-4 gap-1">
+                <button
+                  onClick={() => setReportType('timeSeries')}
+                  className={`p-2 rounded-lg border text-center transition-colors min-h-[50px] flex flex-col items-center justify-center ${
+                    reportType === 'timeSeries'
+                      ? 'border-blue-200 bg-blue-50'
+                      : 'border-gray-200 bg-white hover:bg-gray-50'
+                  }`}
+                >
+                  <TrendingUp className={`w-4 h-4 mb-1 ${reportType === 'timeSeries' ? 'text-blue-600' : 'text-gray-400'}`} />
+                  <div className="text-xs font-medium text-gray-900 leading-tight">Time Series</div>
+                </button>
+                <button
+                  onClick={() => setReportType('comparison')}
+                  className={`p-2 rounded-lg border text-center transition-colors min-h-[50px] flex flex-col items-center justify-center ${
+                    reportType === 'comparison'
+                      ? 'border-blue-200 bg-blue-50'
+                      : 'border-gray-200 bg-white hover:bg-gray-50'
+                  }`}
+                >
+                  <BarChart3 className={`w-4 h-4 mb-1 ${reportType === 'comparison' ? 'text-blue-600' : 'text-gray-400'}`} />
+                  <div className="text-xs font-medium text-gray-900 leading-tight">Comparison</div>
+                </button>
+                <button
+                  onClick={() => setReportType('breakdown')}
+                  className={`p-2 rounded-lg border text-center transition-colors min-h-[50px] flex flex-col items-center justify-center ${
+                    reportType === 'breakdown'
+                      ? 'border-blue-200 bg-blue-50'
+                      : 'border-gray-200 bg-white hover:bg-gray-50'
+                  }`}
+                >
+                  <PieChart className={`w-4 h-4 mb-1 ${reportType === 'breakdown' ? 'text-blue-600' : 'text-gray-400'}`} />
+                  <div className="text-xs font-medium text-gray-900 leading-tight">Breakdown</div>
+                </button>
+                <button
+                  onClick={() => setReportType('funnel')}
+                  className={`p-2 rounded-lg border text-center transition-colors min-h-[50px] flex flex-col items-center justify-center ${
+                    reportType === 'funnel'
+                      ? 'border-blue-200 bg-blue-50'
+                      : 'border-gray-200 bg-white hover:bg-gray-50'
+                  }`}
+                >
+                  <Filter className={`w-4 h-4 mb-1 ${reportType === 'funnel' ? 'text-blue-600' : 'text-gray-400'}`} />
+                  <div className="text-xs font-medium text-gray-900 leading-tight">Funnel</div>
+                </button>
+              </div>
+            </div>
+
+            {/* Filters */}
+            <div>
+              <button
+                onClick={() => setFiltersExpanded(!filtersExpanded)}
+                className="flex items-center justify-between w-full text-left"
+              >
+                <div className="flex items-center space-x-2">
+                  <Filter className="w-4 h-4 text-gray-500" />
+                  <h3 className="text-sm font-semibold text-gray-900">Filters</h3>
+                </div>
+                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${filtersExpanded ? 'rotate-180' : ''}`} />
+              </button>
+              {filtersExpanded && (
+                <div className="mt-3 p-3 bg-gray-50 rounded-lg">
+                  <p className="text-sm text-gray-600">No filters applied</p>
+                </div>
+              )}
+            </div>
+
+            {/* Metrics */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">Metrics</h3>
+              <div className="space-y-3">
+                {[
+                  { key: 'sessions', label: 'Sessions' },
+                  { key: 'conversions', label: 'Conversions' },
+                  { key: 'revenue', label: 'Revenue' },
+                  { key: 'roi', label: 'ROI' }
+                ].map(({ key, label }) => (
+                  <div key={key} className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">{label}</span>
+                    <button
+                      onClick={() => toggleMetric(key as keyof typeof metrics)}
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                        metrics[key as keyof typeof metrics] ? 'bg-blue-600' : 'bg-gray-200'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                          metrics[key as keyof typeof metrics] ? 'translate-x-6' : 'translate-x-1'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                ))}
+                <Button variant="outline" size="sm" className="w-full text-sm">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Custom Metric
+                </Button>
+              </div>
+            </div>
+
+            {/* Dimensions */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">Dimensions</h3>
+              <select
+                value={dimension}
+                onChange={(e) => setDimension(e.target.value)}
+                className="w-full p-3 border border-gray-200 rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="Channel">Channel</option>
+                <option value="Source">Source</option>
+                <option value="Campaign">Campaign</option>
+                <option value="Device">Device</option>
+              </select>
+            </div>
+
+            {/* Time Range */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">Time Range</h3>
+              <select
+                value={timeRange}
+                onChange={(e) => setTimeRange(e.target.value)}
+                className="w-full p-3 border border-gray-200 rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="Last 7 days">Last 7 days</option>
+                <option value="Last 30 days">Last 30 days</option>
+                <option value="Last 90 days">Last 90 days</option>
+                <option value="Last year">Last year</option>
+              </select>
+            </div>
+
+            {/* Chart Type */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">Chart Type</h3>
+              <select
+                value={chartType}
+                onChange={(e) => setChartType(e.target.value)}
+                className="w-full p-3 border border-gray-200 rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="Line">Line</option>
+                <option value="Bar">Bar</option>
+                <option value="Area">Area</option>
+                <option value="Pie">Pie</option>
+              </select>
+            </div>
+
+            {/* Apply Changes Button */}
+            <Button className="w-full py-3 text-sm font-medium">
+              Apply Changes
+            </Button>
+          </div>
+        )}
+
+        {/* Prompt Panel Content */}
+        {activeTab === 'prompt' && (
+          <div className="p-6">
+            <div className="space-y-4">
+              <div className="bg-gray-50 rounded-lg p-4">
+                <h3 className="text-sm font-medium text-gray-900 mb-2">AI Assistant</h3>
+                <p className="text-sm text-gray-600 mb-3">Describe what you want to analyze and I'll help you create the perfect report.</p>
+                <textarea
+                  placeholder="e.g., Show me conversion rates by channel over the last 30 days"
+                  className="w-full p-3 border border-gray-200 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  rows={4}
+                />
+                <Button className="w-full mt-3 text-sm">
+                  Generate Report
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Right Panel - Data Visualization */}
+      <div className="flex-1 p-6 overflow-y-auto">
+        {/* Report Header */}
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Untitled Report</h1>
+              <p className="text-gray-600">What question does this report answer? Enter description here</p>
+            </div>
+            <div className="flex flex-col items-end space-y-2">
+                   <div className="flex items-center space-x-2">
+                     <Button variant="outline" size="sm" className="flex items-center space-x-1">
+                       <Share className="w-4 h-4" />
+                       <span>Share</span>
+                     </Button>
+                     <Button 
+                       onClick={() => setShowSaveModal(true)}
+                       size="sm"
+                       className="flex items-center space-x-1"
+                     >
+                       <Save className="w-4 h-4" />
+                       <span>Save Report</span>
+                     </Button>
+                   </div>
+              <div className="flex items-center space-x-2">
+                <select className="select text-sm">
+                  <option>Weekly</option>
+                </select>
+                <select className="select text-sm">
+                  <option>Last 14 days</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Summary Metrics */}
+        <div className="grid grid-cols-6 gap-4 mb-6">
+          {metricsData.map((metric, index) => (
+            <MetricCard key={index} {...metric} />
+          ))}
+        </div>
+
+        {/* Line Chart */}
+        <div className="card p-6 mb-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-900">% of Audience Engaged over time</h3>
+            <div className="flex items-center space-x-2">
+              <span className="text-sm text-gray-600">Show all data</span>
+              <button className="p-1 hover:bg-gray-100 rounded">
+                <X className="w-4 h-4 text-gray-500" />
+              </button>
+            </div>
+          </div>
+          <LineChart data={chartData} />
+        </div>
+
+        {/* Data Table */}
+        <div className="card p-6">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Audience Engagement (avg. over entire period)</h3>
+          <DataTable data={tableData} />
+        </div>
+      </div>
+
+      {/* Save Report Modal */}
+      <SaveReportModal
+        isOpen={showSaveModal}
+        onClose={() => setShowSaveModal(false)}
+        onSave={handleSaveReport}
+      />
+    </div>
+  )
+}
+
+export default ReportCreation
