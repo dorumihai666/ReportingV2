@@ -37,7 +37,15 @@ const ReportCreation: React.FC = () => {
     sessions: true,
     conversions: true,
     revenue: false,
-    roi: false
+    roi: false,
+    pageViews: false,
+    bounceRate: false,
+    avgSessionDuration: false,
+    newUsers: false,
+    returningUsers: false,
+    conversionRate: false,
+    costPerClick: false,
+    clickThroughRate: false
   })
   const [dimension, setDimension] = useState('Channel')
   const [timeRange, setTimeRange] = useState('Last 30 days')
@@ -224,7 +232,15 @@ const ReportCreation: React.FC = () => {
                   { key: 'sessions', label: 'Sessions' },
                   { key: 'conversions', label: 'Conversions' },
                   { key: 'revenue', label: 'Revenue' },
-                  { key: 'roi', label: 'ROI' }
+                  { key: 'roi', label: 'ROI' },
+                  { key: 'pageViews', label: 'Page Views' },
+                  { key: 'bounceRate', label: 'Bounce Rate' },
+                  { key: 'avgSessionDuration', label: 'Avg Session Duration' },
+                  { key: 'newUsers', label: 'New Users' },
+                  { key: 'returningUsers', label: 'Returning Users' },
+                  { key: 'conversionRate', label: 'Conversion Rate' },
+                  { key: 'costPerClick', label: 'Cost Per Click' },
+                  { key: 'clickThroughRate', label: 'Click Through Rate' }
                 ].map(({ key, label }) => (
                   <div key={key} className="flex items-center justify-between">
                     <span className="text-sm text-gray-700">{label}</span>
@@ -261,6 +277,23 @@ const ReportCreation: React.FC = () => {
                 <option value="Source">Source</option>
                 <option value="Campaign">Campaign</option>
                 <option value="Device">Device</option>
+                <option value="Country">Country</option>
+                <option value="City">City</option>
+                <option value="Language">Language</option>
+                <option value="Browser">Browser</option>
+                <option value="Operating System">Operating System</option>
+                <option value="Screen Resolution">Screen Resolution</option>
+                <option value="Traffic Source">Traffic Source</option>
+                <option value="Medium">Medium</option>
+                <option value="Keyword">Keyword</option>
+                <option value="Landing Page">Landing Page</option>
+                <option value="Exit Page">Exit Page</option>
+                <option value="User Type">User Type</option>
+                <option value="Age Group">Age Group</option>
+                <option value="Gender">Gender</option>
+                <option value="Interest Category">Interest Category</option>
+                <option value="Custom Dimension 1">Custom Dimension 1</option>
+                <option value="Custom Dimension 2">Custom Dimension 2</option>
               </select>
             </div>
 
@@ -272,10 +305,25 @@ const ReportCreation: React.FC = () => {
                 onChange={(e) => setTimeRange(e.target.value)}
                 className="w-full p-3 border border-gray-200 rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
+                <option value="Today">Today</option>
+                <option value="Yesterday">Yesterday</option>
+                <option value="Last 3 days">Last 3 days</option>
                 <option value="Last 7 days">Last 7 days</option>
+                <option value="Last 14 days">Last 14 days</option>
                 <option value="Last 30 days">Last 30 days</option>
+                <option value="Last 60 days">Last 60 days</option>
                 <option value="Last 90 days">Last 90 days</option>
+                <option value="Last 6 months">Last 6 months</option>
                 <option value="Last year">Last year</option>
+                <option value="Last 2 years">Last 2 years</option>
+                <option value="This week">This week</option>
+                <option value="Last week">Last week</option>
+                <option value="This month">This month</option>
+                <option value="Last month">Last month</option>
+                <option value="This quarter">This quarter</option>
+                <option value="Last quarter">Last quarter</option>
+                <option value="This year">This year</option>
+                <option value="Custom range">Custom range</option>
               </select>
             </div>
 
@@ -287,10 +335,25 @@ const ReportCreation: React.FC = () => {
                 onChange={(e) => setChartType(e.target.value)}
                 className="w-full p-3 border border-gray-200 rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
-                <option value="Line">Line</option>
-                <option value="Bar">Bar</option>
-                <option value="Area">Area</option>
-                <option value="Pie">Pie</option>
+                <option value="Line">Line Chart</option>
+                <option value="Bar">Bar Chart</option>
+                <option value="Column">Column Chart</option>
+                <option value="Area">Area Chart</option>
+                <option value="Pie">Pie Chart</option>
+                <option value="Donut">Donut Chart</option>
+                <option value="Scatter">Scatter Plot</option>
+                <option value="Bubble">Bubble Chart</option>
+                <option value="Radar">Radar Chart</option>
+                <option value="Gauge">Gauge Chart</option>
+                <option value="Heatmap">Heatmap</option>
+                <option value="Treemap">Treemap</option>
+                <option value="Sankey">Sankey Diagram</option>
+                <option value="Funnel">Funnel Chart</option>
+                <option value="Waterfall">Waterfall Chart</option>
+                <option value="Candlestick">Candlestick Chart</option>
+                <option value="Table">Data Table</option>
+                <option value="Number">Number/Scorecard</option>
+                <option value="Gauge">Gauge</option>
               </select>
             </div>
 
